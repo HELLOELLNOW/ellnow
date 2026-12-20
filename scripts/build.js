@@ -74,53 +74,60 @@ cats.sort((a, b) => byCat[b].length - byCat[a].length);
 
 // ---------- shared page shell ----------
 const pageCss = `
-.page { max-width: 880px; margin: 0 auto; padding: 100px 2rem 4rem; }
-.page a { color: var(--accent); }
-.crumbs { font-size: 13px; color: var(--text3); margin-bottom: 1.25rem; }
+.page { max-width: 920px; margin: 0 auto; padding: 118px 1.5rem 5rem; }
+.page a { color: var(--accent); text-underline-offset: 3px; }
+.crumbs { font-size: 13.5px; color: var(--text3); margin-bottom: 1.5rem; }
 .crumbs a { color: var(--text2); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
-.page h1 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: .9rem; }
-.page h3 { font-size: 16px; font-weight: 600; margin: 1.25rem 0 .4rem; }
-.page h2 { font-family: var(--font-serif); font-weight: 400; font-size: 22px; margin: 2.25rem 0 .9rem; }
-.lead { font-size: 16px; line-height: 1.65; color: var(--text); margin-bottom: 1.25rem; }
-.facts { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 14px; }
-.facts th, .facts td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-.facts th { color: var(--text2); font-weight: 500; width: 34%; background: var(--bg2); }
+.page h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 1.1rem; text-wrap: balance; }
+.page h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin: 1.5rem 0 .45rem; }
+.page h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -0.025em; line-height: 1.15; margin: 3rem 0 1rem; }
+.lead { font-size: 18px; line-height: 1.7; color: var(--text2); margin-bottom: 1.75rem; max-width: 68ch; text-wrap: pretty; }
+.page p { max-width: 72ch; }
+.facts { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-size: 15px; box-shadow: var(--shadow-sm); }
+.facts th, .facts td { text-align: left; padding: .9rem 1.25rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.facts th { color: var(--text3); font-weight: 500; width: 34%; background: #fafbfd; }
 .facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
-.list { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.list th { text-align: left; font-weight: 500; color: var(--text2); background: var(--bg2); padding: .6rem .9rem; border-bottom: 1px solid var(--border); }
-.list td { padding: .7rem .9rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); line-height: 1.5; }
+.list { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.list th { text-align: left; font-weight: 500; font-size: 13px; color: var(--text3); background: #fafbfd; padding: .8rem 1.1rem; border-bottom: 1px solid var(--border); }
+.list td { padding: .95rem 1.1rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); line-height: 1.55; }
 .list tr:last-child td { border-bottom: 0; }
+.list tbody tr { transition: background-color .15s; }
+.list tbody tr:hover { background: #f8f9fd; }
 .list td a { color: var(--text); font-weight: 600; text-decoration: none; }
 .list td a:hover { color: var(--accent); }
-.page .visit-btn { display: inline-block; background: var(--text); color: #fff; text-decoration: none; padding: .75rem 1.4rem; border-radius: 999px; font-size: 14px; font-weight: 500; margin: .5rem 0 .25rem; }
-.page .visit-btn:hover { background: var(--accent); color: #fff; }
-.note { font-size: 12.5px; color: var(--text3); margin-top: .5rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips a { border: 1px solid var(--border); border-radius: 999px; padding: .4rem .85rem; font-size: 13px; color: var(--text2); text-decoration: none; background: var(--card); }
-.chips a:hover { border-color: var(--accent); color: var(--accent); }
-.cat-links { max-width: 1200px; margin: 0 auto; padding: 0 2rem 1rem; }
-.feat-pill { display: inline-block; font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: .4rem; }
-.ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 1rem 0 .5rem; }
-.ad-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; gap: .4rem; }
-.ad-card h3 { font-size: 16px; }
-.ad-price { font-family: var(--font-serif); font-size: 28px; }
-.ad-price small { font-family: var(--font-sans); font-size: 13px; color: var(--text2); }
-.ad-card ul { padding-left: 1.1rem; font-size: 14px; color: var(--text2); line-height: 1.6; flex: 1; }
-.ad-status { font-size: 13px; color: var(--text2); }
-.book { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; scroll-margin-top: 90px; }
+.page .visit-btn { display: inline-flex; align-items: center; background: var(--text); color: #fff; text-decoration: none; padding: .9rem 1.7rem; border-radius: 999px; font-size: 15px; font-weight: 600; margin: 1rem 0 .5rem; transition: background-color .2s, box-shadow .2s, transform .15s; }
+.page .visit-btn:hover { background: var(--accent); color: #fff; box-shadow: 0 14px 30px -12px rgba(36,71,224,.65); }
+.page .visit-btn:active { transform: scale(.98); }
+.note { font-size: 13px; color: var(--text3); margin-top: .75rem; line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+.chips a { border: 1px solid var(--border); border-radius: 999px; padding: .5rem 1rem; font-size: 13.5px; font-weight: 500; color: var(--text2); text-decoration: none; background: var(--card); transition: border-color .2s, color .2s, box-shadow .2s; }
+.chips a:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-sm); }
+.cat-links { max-width: 1264px; margin: 0 auto; padding: 0 1.5rem 1.5rem; }
+.feat-pill { display: inline-block; font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0; background: var(--accent); color: #fff; padding: 3px 11px; border-radius: 999px; vertical-align: middle; margin-left: .5rem; }
+.ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 1.25rem 0 .75rem; }
+.ad-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.6rem; display: flex; flex-direction: column; gap: .5rem; box-shadow: var(--shadow-sm); transition: border-color .25s, box-shadow .25s; }
+.ad-card:hover { border-color: rgba(36,71,224,.35); box-shadow: var(--shadow-md); }
+.ad-card h3 { font-size: 17px; margin: 0; }
+.ad-price { font-family: var(--font-serif); font-size: 38px; letter-spacing: -.03em; line-height: 1.1; }
+.ad-price small { font-family: var(--font-sans); font-size: 13.5px; color: var(--text3); letter-spacing: 0; }
+.ad-card ul { padding-left: 1.15rem; font-size: 14.5px; color: var(--text2); line-height: 1.7; flex: 1; }
+.ad-status { font-size: 13.5px; color: var(--text3); }
+.book { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 2rem; margin: 2rem 0; scroll-margin-top: 90px; box-shadow: var(--shadow-md); }
 .book h2 { margin-top: 0; }
-.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.book label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text2); }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.book label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text2); }
 .book label.full { grid-column: 1 / -1; }
-.book input, .book select, .book textarea { font: inherit; font-size: 14px; font-weight: 400; color: var(--text); background: var(--bg, #fff); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
-.book textarea { min-height: 80px; resize: vertical; }
-.book button { margin-top: 12px; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 13px 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.book input, .book select, .book textarea { font: inherit; font-size: 15px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; width: 100%; box-sizing: border-box; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.book input:focus, .book select:focus, .book textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(36,71,224,.12); }
+.book textarea { min-height: 96px; resize: vertical; }
+.book button { margin-top: 16px; background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 15px 22px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color .2s, transform .15s, box-shadow .2s; }
+.book button:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 14px 28px -12px rgba(36,71,224,.7); }
 .book button:disabled { opacity: .6; cursor: default; }
-.book-msg { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--accent-light, #eef4ff); color: var(--text); font-size: 14px; }
+.book-msg { display: none; margin-top: 14px; padding: 13px 16px; border-radius: 12px; background: var(--accent-light, #eef4ff); color: var(--text); font-size: 14.5px; }
 .book-msg.err { background: #fdecec; }
-@media (max-width: 640px) { .book-grid { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .page { padding: 88px 1.25rem 3rem; } .page h1 { font-size: 27px; } .facts th { width: 40%; } .list .hide-sm { display: none; } }
+@media (max-width: 640px) { .book-grid { grid-template-columns: 1fr; } .book { padding: 1.4rem; } }
+@media (max-width: 640px) { .page { padding: 94px 1.25rem 3.5rem; } .lead { font-size: 16.5px; } .facts th { width: 40%; } .list .hide-sm { display: none; } .facts th, .facts td { padding: .8rem 1rem; } }
 `;
 write("assets/site.css", mainCss + "\n" + pageCss);
 
@@ -143,6 +150,8 @@ const shell = ({ title, description, canonical, body, jsonld }) => `<!DOCTYPE ht
   <meta property="og:image:alt" content="Ellnow: find the right AI tool, right now" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="${SITE}/og-image.png" />
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
   ${analytics}
   ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n  ")}
@@ -337,8 +346,11 @@ home = home.replace(/(<strong id="totalCount">)[^<]*(<\/strong>)/, `$1${tools.le
   .replace(/© \d{4} Ellnow/, `© ${YEAR} Ellnow`);
 write("index.html", home);
 
+// ---------- fonts (self-hosted) ----------
+if (fs.existsSync(path.join(ROOT, "fonts"))) fs.cpSync(path.join(ROOT, "fonts"), path.join(OUT, "fonts"), { recursive: true });
+
 // ---------- copy other root files ----------
-const SKIP = new Set(["index.html", "dist", "scripts", "node_modules", "vercel.json", "package.json", "package-lock.json", "README.md", "sitemap.xml", "sitemap.xml.xml", "llms.txt"]);
+const SKIP = new Set(["index.html", "fonts", "dist", "scripts", "node_modules", "vercel.json", "package.json", "package-lock.json", "README.md", "sitemap.xml", "sitemap.xml.xml", "llms.txt"]);
 for (const f of fs.readdirSync(ROOT)) {
   if (SKIP.has(f) || f.startsWith(".")) continue;
   const p = path.join(ROOT, f);
