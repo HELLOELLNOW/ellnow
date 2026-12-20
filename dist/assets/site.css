@@ -101,11 +101,11 @@
     .hero-stats strong { color: var(--text); font-weight: 600; }
 
     /* ---------- Trending ticker ---------- */
-    .ticker-bar { position: relative; background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: .95rem var(--gutter); display: flex; align-items: center; gap: 1.5rem; overflow: hidden; }
+    .ticker-bar { position: relative; background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: .95rem 0 .95rem 0; display: flex; align-items: center; gap: 1.5rem; overflow: hidden; }
     .ticker-bar::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 72px; background: linear-gradient(90deg, rgba(255,255,255,0), var(--card)); pointer-events: none; }
-    .ticker-label { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; border-right: 1px solid var(--border); padding-right: 1.5rem; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+    .ticker-label { padding-left: var(--gutter); position: relative; z-index: 2; background: var(--card); box-shadow: 14px 0 12px -4px var(--card); font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; border-right: 1px solid var(--border); padding-right: 1.5rem; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
     .ticker-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    .ticker-inner { display: flex; gap: 2.25rem; animation: ticker 40s linear infinite; }
+    .ticker-inner { position: relative; z-index: 1; display: flex; gap: 2.25rem; animation: ticker 40s linear infinite; }
     .ticker-inner:hover { animation-play-state: paused; }
     @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
     .ticker-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 14px; color: var(--text2); font-weight: 500; }
@@ -237,9 +237,10 @@
       .hero p { font-size: 16px; margin-bottom: 2rem; }
       .search-wrap input { height: 58px; padding: 0 112px 0 18px; font-size: 15px; border-radius: 16px; }
       .search-wrap button { right: 7px; top: 7px; bottom: 7px; padding: 0 18px; border-radius: 11px; }
-      .hero-stats > span { padding: 0 .85rem; font-size: 13px; }
-      .ticker-bar { padding: .8rem 1rem; gap: 1rem; }
-      .ticker-label { padding-right: 1rem; }
+      .hero-stats { gap: .3rem 1.25rem; }
+      .hero-stats > span, .hero-stats > span + span + span { padding: 0; border-left: 0; font-size: 13px; }
+      .ticker-bar { padding: .8rem 0; gap: 1rem; }
+      .ticker-label { padding-left: 1rem; padding-right: 1rem; }
       .cats-row { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem 1.5rem; padding: 2px 1.25rem 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
       .cats-row::-webkit-scrollbar { display: none; }
       .cat-pill { scroll-snap-align: start; flex-shrink: 0; }
