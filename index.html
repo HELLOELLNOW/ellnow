@@ -100,6 +100,10 @@
     .nav-links { display: flex; gap: .25rem; align-items: center; }
     .nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .2s, background-color .2s; }
     .nav-links a:hover { color: var(--text); background: rgba(15,19,32,.05); }
+    .nav-links a.nav-yt { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-links a.nav-yt:hover { color: #c4302b; background: rgba(230,33,23,.07); }
+    .nav-links a.nav-tt { color: var(--text); padding-left: 10px; padding-right: 10px; }
+    .nav-links a.nav-tt:hover { color: var(--text); background: rgba(15,19,32,.05); }
     .nav-links a.nav-cta, .nav-cta { background: var(--text) !important; color: #fff !important; padding: 9px 18px; margin-left: .5rem; border-radius: 999px; font-weight: 600 !important; font-size: 13.5px !important; transition: background-color .2s, transform .2s, box-shadow .2s; }
     .nav-links a.nav-cta:hover, .nav-cta:hover { background: var(--accent) !important; box-shadow: 0 8px 20px -8px rgba(36,71,224,.7); }
 
@@ -292,6 +296,9 @@
       .nav-links a { padding: 8px 10px; font-size: 13.5px; }
       .nav-links a.nav-cta, .nav-cta { margin-left: .15rem; padding: 8px 14px; font-size: 13px !important; white-space: nowrap; }
       .nav-links a[href$="#tools"] { display: none; }
+      .nav-yt-text { display: none; }
+      .nav-links { gap: 0; }
+      .nav-links a.nav-yt { padding: 8px 7px; }
       .hero { padding: 116px 1.25rem 56px; }
       .hero p { font-size: 16px; margin-bottom: 2rem; }
       .search-wrap input { height: 58px; padding: 0 112px 0 18px; font-size: 15px; border-radius: 16px; }
@@ -436,7 +443,7 @@
 .spotlight .tool-card{max-width:600px}
 .spotlight-label{font-size:13px;font-weight:600;color:var(--text3);margin-bottom:.6rem}
 </style>
-<style>.site-note{max-width:1264px;margin:0 auto;padding:1.25rem 1.5rem 0;font-size:13px;line-height:1.65;color:var(--text3)}.site-note a{color:var(--accent);text-underline-offset:3px}</style>
+<style>.site-note{margin:0 0 1rem;font-size:12.5px;line-height:1.6;color:var(--text3)}.site-note a{color:var(--accent);text-underline-offset:3px}</style>
 </head>
 <body>
 
@@ -455,6 +462,8 @@
   </a>
   <div class="nav-links">
     <a href="#tools">Browse</a>
+    <a href="https://www.youtube.com/@ellnowai?sub_confirmation=1" class="nav-yt" target="_blank" rel="noopener" aria-label="Subscribe to Ellnow on YouTube"><svg width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" rx="3.5" fill="#e62117"/><path d="M7.2 3.6v5.8L11.9 6.5z" fill="#fff"/></svg><span class="nav-yt-text">Subscribe</span></a>
+    <a href="https://www.tiktok.com/@ellnow40" class="nav-yt nav-tt" target="_blank" rel="noopener" aria-label="Follow Ellnow on TikTok" title="Follow on TikTok"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M10.2 0c.3 2.1 1.5 3.4 3.6 3.6v2.5c-1.2.1-2.3-.3-3.6-1v4.6C10.2 15.2 4.2 17 1.4 13 .1 11.1.2 8 2.9 6.5c1-.6 2.1-.8 3.3-.7v2.6c-.4-.1-.8-.1-1.2 0-1.5.4-2 2.1-1.1 3.3 1 1.3 3.5 1 3.5-1.5V0h2.8z" fill="currentColor"/></svg></a>
     <a href="/advertise">Advertise</a>
     <a href="#submit" class="nav-cta">Submit a Tool</a>
   </div>
@@ -482,7 +491,6 @@
   <div class="ticker-inner" id="ticker"><!-- TICKER --></div>
 </div>
 
-<p class="site-note" id="disclosure">Scores are Ellnow's own editor's ratings out of 5, not user reviews. Some links are affiliate links, so Ellnow may earn a commission if you sign up, and paid "Featured" placements are labeled. Neither changes a score. Health and wellness tools are for general information only and are not medical advice. See our <a href="/terms">Terms</a>.</p>
 <section class="section" id="tools">
   <div class="section-title">Browse all tools</div>
   <div class="spotlight" id="spotlight" hidden></div>
@@ -496,6 +504,7 @@
       <button class="ppill" onclick="setPrice(this,'paid')">Paid</button>
     </div>
   </div>
+  <p class="site-note" id="disclosure">Scores are our editor's ratings, not user reviews. Some links are affiliate links and Featured spots are paid; neither changes a score. Health tools aren't medical advice. <a href="/terms">Terms</a></p>
   <div class="tools-grid" id="toolsGrid">
 <!-- STATIC-TOOLS:START (pre-rendered copy of the tools list for search engines; JS replaces it on load) -->
 <a class="tool-card" href="https://runwayml.com" target="_blank" rel="noopener"><div class="tool-top"><div class="tool-icon">🎬</div><div><div class="tool-name">Runway</div><div class="tool-cat">Video</div></div></div><div class="tool-desc">AI video generation and editing with text-to-video prompts and advanced effects.</div><div class="tool-foot"><span class="tbadge freemium">freemium</span><span class="tool-rating"><span class="star">★</span> 4.7</span><span class="visit">Visit →</span></div></a>
